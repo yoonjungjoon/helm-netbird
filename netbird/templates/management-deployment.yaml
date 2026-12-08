@@ -9,6 +9,8 @@ metadata:
   labels:
     {{- include "netbird.management.labels" . | nindent 4 }}
 spec:
+  strategy:
+    type: Recreate
   {{- if not .Values.management.autoscaling.enabled }}
   replicas: {{ .Values.management.replicaCount }}
   {{- end }}
